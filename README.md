@@ -1,7 +1,7 @@
 # Redes sociais e saúde emocional de adolescentes na PeNSE 2019
 
 Projeto da disciplina de Mineração de Dados (Fatec).
-Dupla: _[nome 1]_ e _[nome 2]_.
+Grupo: Sarai Vallejo, Tauari Costa e Vitor Hugo.
 
 ## Descrição
 
