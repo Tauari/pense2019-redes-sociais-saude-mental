@@ -1,7 +1,7 @@
 """Compara PNS 2019 e PeNSE 2019 nas variáveis do tema: uso de tela/redes sociais x saúde mental.
 
 Uso: python comparar_bases.py dados/
-shortcut: percentuais SEM peso amostral (descrevem a amostra, não a população); usar PESO/V0029 se for estimar o Brasil.
+Os percentuais não usam o peso amostral, então descrevem a amostra e não a população. Para estimar o Brasil, usar PESO/V0029.
 """
 import sys
 from pathlib import Path
@@ -10,7 +10,7 @@ import pandas as pd
 
 D = Path(sys.argv[1] if len(sys.argv) > 1 else "dados")
 
-# ---------------- PNS 2019 (adultos) — arquivo de largura fixa, posições do input_PNS_2019.txt
+# PNS 2019 (adultos): arquivo de largura fixa, com as posições do input_PNS_2019.txt
 PNS_COLS = {"V0001": (1, 2), "C006": (108, 1), "C008": (117, 3), "M001": (527, 1), "P04502": (706, 1),
             "Q092": (986, 1), "V00203": (1250, 1), **{f"N0{i}": (554 + i, 1) for i in range(10, 19)}}
 pns = pd.read_fwf(D / "pns2019/PNS_2019.txt", colspecs=[(p - 1, p - 1 + w) for p, w in PNS_COLS.values()],
@@ -28,7 +28,7 @@ TELA_PNS = {"1": "<1h", "2": "1-2h", "3": "2-3h", "4": "3-6h", "5": "6h+", "6": 
 pns["tela"] = pd.Categorical(pns.P04502.map(TELA_PNS), categories=list(TELA_PNS.values()), ordered=True)
 pns_ok = pns.dropna(subset=["phq9", "tela"])
 
-# ---------------- PeNSE 2019 (escolares 13-17)
+# PeNSE 2019 (escolares de 13 a 17 anos)
 pe_cols = ["B01001A", "B01003", "B03010B", "B07013", "B12003", "B12004", "B12005", "B12006", "B12007", "B12008"]
 pense = pd.read_csv(D / "pense2019/Dados/CSV/PENSE2019_MICRODADOS.csv", usecols=lambda c: c.upper() in pe_cols)
 pense.columns = pense.columns.str.upper()

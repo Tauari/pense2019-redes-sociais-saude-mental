@@ -1,29 +1,26 @@
-# Redes sociais e saúde emocional de adolescentes – PeNSE 2019
+# Redes sociais e saúde emocional de adolescentes na PeNSE 2019
 
-Projeto da disciplina de **Mineração de Dados** (Fatec).
+Projeto da disciplina de Mineração de Dados (Fatec).
 Dupla: _[nome 1]_ e _[nome 2]_.
 
 ## Descrição
 
 O projeto investiga como o tempo de tela e as experiências negativas nas redes sociais (cyberbullying) se relacionam com a saúde emocional de adolescentes brasileiros.
 
-- **Base de dados:** microdados da Pesquisa Nacional de Saúde do Escolar (PeNSE) 2019, do IBGE, com 124.898 alunos de 13 a 17 anos.
-- **Técnicas:** aprendizado não supervisionado, em duas frentes:
-  - **Agrupamento:** K-means comparado com o hierárquico aglomerativo (Ward). O número de grupos foi escolhido pelo coeficiente de silhueta e pelo método do cotovelo.
-  - **Regras de associação:** algoritmo Apriori, com suporte, confiança e lift.
+Usamos os microdados da Pesquisa Nacional de Saúde do Escolar (PeNSE) 2019, do IBGE, com 124.898 alunos de 13 a 17 anos, e duas técnicas de aprendizado não supervisionado. No agrupamento, comparamos o K-means com o hierárquico aglomerativo (Ward) e escolhemos o número de grupos pelo coeficiente de silhueta e pelo método do cotovelo. Nas regras de associação, usamos o Apriori e medimos as regras por suporte, confiança e lift.
 
 ## Principais resultados
 
-- O K-means com k = 2 separou um **grupo de sofrimento emocional alto (39% dos alunos)**. Nele, 25,5% sofreram cyberbullying, contra 4,5% no outro grupo. O grupo também tem mais alunos com mais de 5 h diárias de tela (40,8% contra 25,2%).
-- A regra mais forte foi **cyberbullying + mulher + mais de 5 h de tela → triste com frequência**, com confiança de 74% e lift de 2,35.
-- O tempo de tela sozinho não gerou nenhuma regra. A experiência negativa nas redes pesa mais que o tempo de uso.
+- O K-means com k = 2 separou um grupo de sofrimento emocional alto, com 39% dos alunos. Nele, 25,5% sofreram cyberbullying, contra 4,5% no outro grupo, e 40,8% passam mais de 5 h por dia em telas, contra 25,2%.
+- A regra mais forte foi cyberbullying + mulher + mais de 5 h de tela → triste com frequência, com confiança de 74% e lift de 2,35.
+- O tempo de tela sozinho não gerou nenhuma regra. Sofrer ofensas nas redes pesou mais que o tempo de uso.
 
 ## Estrutura
 
 | Pasta/arquivo | Conteúdo |
 |---|---|
 | `notebooks/01_exploracao_preprocessamento.ipynb` | Exploração, seleção de atributos, tratamento de ausentes (moda) |
-| `notebooks/02_agrupamento.ipynb` | K-means × hierárquico (Ward), silhueta, cotovelo, perfil dos grupos |
+| `notebooks/02_agrupamento.ipynb` | K-means e hierárquico (Ward), silhueta, cotovelo, perfil dos grupos |
 | `notebooks/03_regras_associacao.ipynb` | Transformação em itens, Apriori, regras com suporte, confiança e lift |
 | `relatorio/relatorio_final.pdf` | Trabalho escrito |
 | `apresentacao/` | Slides da apresentação (a adicionar) |
@@ -45,6 +42,6 @@ O projeto investiga como o tempo de tela e as experiências negativas nas redes 
 
    O arquivo usado é `dados/pense2019/Dados/CSV/PENSE2019_MICRODADOS.csv`. A pasta `dados/` (cerca de 700 MB) não está no repositório por causa do tamanho.
 
-3. Rode os notebooks **em ordem**, a partir da pasta `notebooks/`. O notebook 1 gera `dados/pense_13a17_preprocessado.csv`, que é usado pelos notebooks 2 e 3.
+3. Rode os notebooks em ordem, a partir da pasta `notebooks/`. O notebook 1 gera `dados/pense_13a17_preprocessado.csv`, que os notebooks 2 e 3 usam.
 
 O dicionário de variáveis está em `Documentacao.zip`, no mesmo endereço do IBGE.
