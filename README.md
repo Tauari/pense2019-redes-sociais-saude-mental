@@ -23,7 +23,7 @@ Usamos os microdados da Pesquisa Nacional de Saúde do Escolar (PeNSE) 2019, do 
 | `notebooks/02_agrupamento.ipynb` | K-means e hierárquico (Ward), silhueta, cotovelo, perfil dos grupos |
 | `notebooks/03_regras_associacao.ipynb` | Transformação em itens, Apriori, regras com suporte, confiança e lift |
 | `relatorio/relatorio_final.pdf` | Trabalho escrito |
-| `apresentacao/apresentacao.pdf` | Slides da apresentação |
+| `apresentacao/apresentacao.pptx`, `apresentacao/apresentacao.pdf` | Slides da apresentação (PPTX e PDF) |
 | `comparar_bases.py`, `comparacao_bases.md` | Comparação inicial entre PNS 2019 e PeNSE 2019, usada na escolha da base |
 
 ## Como reproduzir
